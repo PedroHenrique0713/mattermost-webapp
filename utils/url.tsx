@@ -31,7 +31,7 @@ export function cleanUpUrlable(input: string): string {
 
 export function getShortenedURL(url = '', getLength = 27): string {
     if (url.length > 35) {
-        const subLength = getLength - 14;
+        const subLength = Math.max(0, getLength - 14);
         return url.substring(0, 10) + '...' + url.substring(url.length - subLength, url.length);
     }
     return url;

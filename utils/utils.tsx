@@ -100,6 +100,10 @@ export function isLinux() {
 }
 
 export function createSafeId(prop: {props: {defaultMessage: string}} | string): string | undefined {
+    if (prop == null) {
+        return undefined;
+    }
+
     let str = '';
 
     if (typeof prop !== 'string' && prop.props && prop.props.defaultMessage) {

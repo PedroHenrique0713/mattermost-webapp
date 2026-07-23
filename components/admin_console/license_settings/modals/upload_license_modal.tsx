@@ -195,7 +195,7 @@ const UploadLicenseModal = (props: Props): JSX.Element | null => {
                     <i className='icon icon-alert-outline'/>
                     <span
                         className='server-error-text'
-                        dangerouslySetInnerHTML={{__html: marked(serverError)}}
+                        dangerouslySetInnerHTML={{__html: marked(serverError, {sanitize: true})}}
                     />
                 </div>}
             </div>
